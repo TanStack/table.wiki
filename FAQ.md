@@ -19,3 +19,10 @@ Use the `sorted` prop to set your sort criteria.  Use the `filtered` prop to con
 ## Does react-table support infinite scrolling?
 No, react-table does not support infinite scrolling. This is part of a design decision to keep the code compact and performant.
 
+## Headers sometimes get misaligned
+Currently this happens because of an always-showing scrollbar (for instance, when a mouse is connected on a laptop, the scrollbars are always shown, at least on a Mac, that's the default). Currently, you can use this css to align them back:
+```
+.ReactTable .rt-thead {
+  overflow-y: scroll;
+}
+```
