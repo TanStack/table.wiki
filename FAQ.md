@@ -1,4 +1,15 @@
 Here is a quick FAQ page. Hopefully it can be added to over time.
+## My ReactTable doesn't seem to display properly on Browser X - Help!
+The most common instance of this is when the page control takes up the whole table space and no data is displayed.
+This is not an issue with react-table but is browser compatibility mode related.
+The suggested fix is to add `<!DOCTYPE html>` to force strict mode.
+
+## How do I control the sort/filter criteria from outside of my react-table instance and are there any special considerations I should make when designing my code?
+Use the `sorted` prop to set your sort criteria.  Use the `filtered` prop to control filtering. There are some tricks to be aware of though:
+* To be able to sort a column it has to be visible (hidden columns don't contribute to the sorting). If this is an issue for your use-case you may have to consider sorting your data outside in a data store (like Redux) first or possibly using `onFetchData` to get the data from the server (or any other reactive style of data facility).
+* If you still want to use the sorting in react-table you can use tricks to size the column, disable the filter input, etc. to effectively disable and hide the column that way.
+* If you intend to mix external sorting/filtering with user driven input from the table, you also need to consider handling `onFilteredChange` and `onSortedChange`. Your code will need to be intelligent around which input (the programmatic or user) takes precedence).
+* You may also need to consider using a `debounce` routine as the filter input and sort changes are real-time (as the user types or clicks the changes happen). This is especially true if you plan on storing the sort or filter settings in a database. 
 
 ## How do I get at the internal data so I can do things like exporting to a file?
 * Add a `ref` to your react-table instance (<ReactTable ref={(r)=>this.reactTable=r} ... />)
