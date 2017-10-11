@@ -29,4 +29,5 @@ Currently this happens because of an always-showing scrollbar (for instance, whe
 
 ## What is the 'best practice' regarding fancy rendering of a Cell?
 For formatting output, it is recommended that you provide a `Cell` renderer for the column rather than using an `accessor`. `Cell` is any function you would like to write and takes a number of parameters including the original row (check the doco and examples for more detail - _Custom Cell, Header and Footer Rendering_). You can build any rendering you like from the row for that cell is part of.
+
 The main reason for using `Cell` instead of `accessor` is that the content returned from `accessor` is what is used to perform sorting and filtering whereas `Cell` is just used for the visualisation of the data.
