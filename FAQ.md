@@ -1,8 +1,14 @@
-Here is a quick FAQ page. Hopefully it can be added to over time.
+Here is a quick FAQ page.
+
 ## My ReactTable doesn't seem to display properly on Browser X - Help!
 The most common instance of this is when the page control takes up the whole table space and no data is displayed.
 This is not an issue with react-table but is browser compatibility mode related.
 The suggested fix is to add `<!DOCTYPE html>` to force strict mode.
+
+## Some samples on codesandbox.io are breaking
+For some reason codesandbox.io breaks on some examples - complaining about the super expression being null.
+
+This is not a react-table issue. It is something related to codesandbox. You need to go directly to the codesandbox page (not the embedded one) and clear your codesandbox cache (all of it) and then refresh the page.
 
 ## How do I control the sort/filter criteria from outside of my react-table instance and are there any special considerations I should make when designing my code?
 Use the `sorted` prop to set your sort criteria.  Use the `filtered` prop to control filtering. There are some tricks to be aware of though:
