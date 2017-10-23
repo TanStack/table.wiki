@@ -5,6 +5,13 @@ The most common instance of this is when the page control takes up the whole tab
 This is not an issue with react-table but is browser compatibility mode related.
 The suggested fix is to add `<!DOCTYPE html>` to force strict mode.
 
+### IE11 Specific...
+It seems as though IE11 can still end up not rendering the body of the table even with the doctype being correct. This is due to a quirk in relation to `flex`.
+The root CSS of react-table (`.ReactTable .rt-table`) has a `flex: 1` statement. 
+For IE11, this should be changed to `flex: auto 1` but, you
+can override this CSS with your own anywhere after loading the default CSS file. 
+This may be fixed in the future but has an easy workaround so will be low priority.
+
 ## Some samples on codesandbox.io are breaking
 For some reason codesandbox.io breaks on some examples - complaining about the super expression being null.
 
