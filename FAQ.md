@@ -44,3 +44,14 @@ Currently this happens because of an always-showing scrollbar (for instance, whe
 For formatting output, it is recommended that you provide a `Cell` renderer for the column rather than using an `accessor`. `Cell` is any function you would like to write and takes a number of parameters including the original row (check the doco and examples for more detail - _Custom Cell, Header and Footer Rendering_). You can build any rendering you like from the row for that cell is part of.
 
 The main reason for using `Cell` instead of `accessor` is that the content returned from `accessor` is what is used to perform sorting and filtering whereas `Cell` is just used for the visualisation of the data.
+
+## What is the criteria for assessing issue priority?
+There is a very small core team that is able to push out new versions as they work on other products also.
+
+Therefore, as of late October 2017, the issues are being prioritised as follows:
+* HIGH - this is a breaking issue with no workaround that impacts all users or all browsers
+* MEDIUM - this is a non-breaking issue that has a moderately complex workaround
+* LOW - this is a non-breaking issue with a simple workaround
+
+All feature requests are automatically considered LOW as react-table is feature-complete based on the design goals of the author.
+ 
