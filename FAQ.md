@@ -1,5 +1,8 @@
 Here is a quick FAQ page.
 
+## Can ReactTable autosize a column to the content?
+No. ReactTable doesn't do this. It does provide column sizing out of the box and you can implement some type of persistence for this in your application.
+
 ## My ReactTable doesn't seem to display properly on Browser X - Help!
 The most common instance of this is when the page control takes up the whole table space and no data is displayed.
 This is not an issue with react-table but is browser compatibility mode related.
