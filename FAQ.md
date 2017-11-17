@@ -1,5 +1,11 @@
 Here is a quick FAQ page.
 
+## Can ReactTable handle "real-time" updates?
+Sure! Obviously, because it is Javascript and based on the React lifecycle and dom-shadowing there are limitations.
+However, here is a codesandbox.io example that simulates stock price changes for a 10 stock portfolio (you can switch it down to a 50ms refresh cycle - there may even be better performance gains if you use requestAnimationFrame outside to push new data in - this only uses setInterval):
+
+https://codesandbox.io/s/wkxolyrpo5
+
 ## Can ReactTable autosize a column to the content?
 No. ReactTable doesn't do this. It does provide column sizing out of the box and you can implement some type of persistence for this in your application.
 
