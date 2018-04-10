@@ -1,5 +1,8 @@
 Here is a quick FAQ page.
 
+## ES2015
+ReactTable uses ES2015+ standards and you should use a bundling tool to ensure that all code is correctly converted.  You may even have to consider including other javascript to bundle your application for a specific target platform.
+
 ## Can ReactTable handle "real-time" updates?
 Sure! Obviously, because it is Javascript and based on the React lifecycle and dom-shadowing there are limitations.
 However, here is a codesandbox.io example that simulates stock price changes for a 10 stock portfolio (you can switch it down to a 50ms refresh cycle - there may even be better performance gains if you use requestAnimationFrame outside to push new data in - this only uses setInterval):
