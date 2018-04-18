@@ -1,5 +1,15 @@
 Here is a quick FAQ page.
 
+## What is the process for properly handling `onFetchData` so it can be triggered outside of ReactTable?
+
+- you should set `manual` when using `onFetchData` because handling the other update callbacks (like `onSortedChange` will all cause a a double update if you pass their values back into ReactTable or cause confusion).  `onFetchData` gets ALL the details of the changes (like the `sorted`, `filtered` and pagination details) - store those in your state each time you do the backend call - you can use them again.
+- `onFetchData` still has to update state (`setState`) with the results of the backend call (or it calls something else that updates some global state machine like `Redux` or `MobX`
+- the state (usually called `data`) is passed as a `prop` to ReactTable - so when the `onFetchData` call has finished doing itself, ReactTable updates
+- if you split out the backend call logic into a reusable function you can call it from anywhere else in the the component - like a `Refresh` button or a `Reload` button
+- your function attached to your button (or whatever the action) can grab the `state` information (about sorting, filtering, pagination) and use that to call your reusable function - and can ALSO update the state (`setState`) that triggers off the update process again
+
+This is just how React works - most React components don't allow you to change the state of children directly.
+
 ## ES2015
 ReactTable uses ES2015+ standards and you should use a bundling tool to ensure that all code is correctly converted.  You may even have to consider including other javascript to bundle your application for a specific target platform.
 
